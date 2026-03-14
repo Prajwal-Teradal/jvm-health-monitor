@@ -1,0 +1,19 @@
+groups:
+  - name: jvm-alerts
+    rules:
+
+      - alert: HighHeapMemoryUsage
+        expr: jvm_memory_used_bytes{area="heap"} > 800000000
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High JVM heap memory usage"
+
+      - alert: HighThreadCount
+        expr: jvm_threads_live_threads > 200
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Thread count too high"
